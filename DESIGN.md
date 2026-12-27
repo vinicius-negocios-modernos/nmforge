@@ -7,11 +7,9 @@
 > **Status do documento:** Draft fundador v0.1, commit inicial em 2026-05-08.
 >
 > **Decisão de nome (final):** **NMforge** (NM = Negócios Modernos + forge). npm: `nmforge` + `@nmforge/core`. Domínio principal: `nmforge.com` (também .io / .ai / .build / .co disponíveis).
-> A Seção 0 deste documento mantém o histórico do processo de naming (5 candidatos avaliados antes da decisão por NMforge, que entrou via brainstorm complementar).
+> A Seção 0 deste documento mantém o histórico do processo de naming (4 candidatos avaliados antes da decisão por NMforge, que entrou via brainstorm complementar).
 >
-> **Insumos de discovery (citados ao longo, em `~/research/analises/`):**
-> - `aiox-opus47.md` — análise AIOX v5.1.15 (491 linhas, 27 findings)
-> - `aiox-impacto-projetos.md` — mapeamento dos 16 projetos do usuário
+> **Insumos de discovery (citados ao longo):**
 > - `bmad-analise.md` — análise BMAD v6.6.0 + claude-code-bmad-skills + TEA + WDS (734 linhas)
 
 ---
@@ -20,23 +18,21 @@
 
 **Critérios:** ≤8 chars idealmente; pronunciável BR+EN; sem conflito ativo no npm com framework de IA/dev tools; evocativo de "orquestração leve, agentes, modelo nativo"; domínio `.dev` ou `.ai` disponível idealmente.
 
-> Os 5 candidatos abaixo precisam ser **verificados manualmente** com `npm view <nome>` antes da decisão final. As notas de "disponibilidade" são inferências educadas, não confirmações.
+> Os 4 candidatos abaixo precisam ser **verificados manualmente** com `npm view <nome>` antes da decisão final. As notas de "disponibilidade" são inferências educadas, não confirmações.
 
-### 0.1 Cinco candidatos
+### 0.1 Quatro candidatos
 
 | # | Nome | Origem & Significado | Tagline PT | Tagline EN | Domínio sugerido |
 |---|------|----------------------|------------|------------|-------------------|
-| 1 | **Synkra** | Brand pessoal já existente (`synkra` → "synchronized + agora"). Cunhado pelo usuário. | "Agentes em sincronia para Claude Code." | "Agents in sync for Claude Code." | `synkra.dev` |
-| 2 | **Forja** | PT-BR puro: lugar onde se forja. Curto, identificável, evoca craft + manufatura técnica. Em EN funciona como "forge" (já tomado em vários nichos, mas "forja" não). | "A forja para agentes de IA." | "Forge AI agents that work for you." | `forja.dev` |
-| 3 | **Conduit** | EN: canal/condutor — entre desenvolvedor e modelo. Conota fluxo, não controle. 7 chars. Pronuncia BR aceitável ("con-DU-it"). | "O canal entre você e o modelo." | "The conduit between you and the model." | `conduit.dev` (provavelmente tomado, alternativa: `conduit.ai`) |
-| 4 | **NMforge** | Latim: pátio central de casa romana — onde tudo conflui. Metáfora arquitetural perfeita para "core + módulos". 6 chars. Pronuncia idêntica BR+EN. | "Onde seus agentes se encontram." | "Where your agents convene." | `nmforge.com` |
-| 5 | **Skein** | EN: novelo de fio — múltiplas threads (agentes, contextos) que se entrelaçam sem nó. 5 chars. Sonoro e raro. Pronuncia BR exige ensino ("skein"). | "Múltiplos agentes, um único fio." | "Many agents, one thread." | `skein.dev` |
+| 1 | **Forja** | PT-BR puro: lugar onde se forja. Curto, identificável, evoca craft + manufatura técnica. Em EN funciona como "forge" (já tomado em vários nichos, mas "forja" não). | "A forja para agentes de IA." | "Forge AI agents that work for you." | `forja.dev` |
+| 2 | **Conduit** | EN: canal/condutor — entre desenvolvedor e modelo. Conota fluxo, não controle. 7 chars. Pronuncia BR aceitável ("con-DU-it"). | "O canal entre você e o modelo." | "The conduit between you and the model." | `conduit.dev` (provavelmente tomado, alternativa: `conduit.ai`) |
+| 3 | **NMforge** | Latim: pátio central de casa romana — onde tudo conflui. Metáfora arquitetural perfeita para "core + módulos". 6 chars. Pronuncia idêntica BR+EN. | "Onde seus agentes se encontram." | "Where your agents convene." | `nmforge.com` |
+| 4 | **Skein** | EN: novelo de fio — múltiplas threads (agentes, contextos) que se entrelaçam sem nó. 5 chars. Sonoro e raro. Pronuncia BR exige ensino ("skein"). | "Múltiplos agentes, um único fio." | "Many agents, one thread." | `skein.dev` |
 
 ### 0.2 Pros/contras
 
 | Nome | Pros | Contras |
 |------|------|---------|
-| **Synkra** | Brand já reconhecido pelo usuário; coerência com projetos existentes; sugestivo (sync + skra). | Já usado pelo usuário em outros contextos (AIOX é "Synkra AIOX") — reuso pode confundir/canibalizar. Soa "vendor"; menos universal para OSS. |
 | **Forja** | Português puro, autêntico BR; evoca craft/quality; combina com pilar "test-first como gate". | Difícil para audiência EN (não traduz literal); "Forge" tomado em N projetos. |
 | **Conduit** | Semântica forte (canal, não orquestrador externo — alinha com tese do BMAD "engine roda no LLM"); pronuncia ok. | Provavelmente tomado em npm/GitHub; sem ressonância BR. |
 | **NMforge** | Metáfora arquitetural elegante; pronuncia única BR+EN; remete a calma/centro vs "command center" militar. | Termo já usado em CMS (NMforge do Liferay) e arquitetura — pode haver ruído de busca. |
@@ -44,13 +40,12 @@
 
 ### 0.3 Recomendação
 
-**Recomendação: `NMforge`** (com `Synkra` como segundo lugar forte).
+**Recomendação: `NMforge`**.
 
 **Justificativa:**
 - A metáfora do *atrium* (pátio central romano) descreve com precisão a arquitetura proposta: **core mínimo no centro** + **módulos externos como galerias** que conectam ao centro. É um modelo mental que vende a arquitetura sem precisar de slides.
 - 6 caracteres, foneticamente idêntico em PT e EN (ambos /a.tri.um/).
 - Não carrega bagagem de "agente militar" / "orquestrador" / "comando" — alinha com posicionamento "não é meu cérebro, é meu cinto de utilidade" (lição D6.15 do bmad-analise.md, l.617).
-- `Synkra` carrega o lastro positivo do brand pessoal, mas reutilizá-lo no framework arrisca diluir o brand do usuário e amarrar o framework à pessoa. Para projeto OSS público com ambição BMAD-killer, **distância entre brand pessoal e brand do projeto é saudável** (BMAD não é "Madison's Method"; é BMAD).
 
 **Plano de verificação antes de adotar:**
 ```bash
@@ -70,13 +65,11 @@ whois nmforge.com nmforge.ai       # disponibilidade de domínio
 
 **O problema real:**
 
-O ecossistema de frameworks de "AI-driven dev" para Claude Code está dominado por duas linhagens:
+O ecossistema de frameworks de "AI-driven dev" para Claude Code está dominado por uma linhagem:
 
-1. **BMAD-METHOD** (v6.6.0, 46.6K stars) — referência da indústria, mas **construído na era Claude Code 1.x**: zero uso de prompt cache 1h, zero deferred tools, zero hooks que consomem `$CLAUDE_EFFORT`, zero `Plan`/`Explore` subagents nativos (`bmad-analise.md:240-251` — D2.9). Carrega 297 ocorrências de `CRITICAL:` em `src/` (`bmad-analise.md:178`) e workflows de 485-1.512 linhas que competem com o thinking nativo do Opus 4.7. **Anti-padrão documentado** para 4.x.
+**BMAD-METHOD** (v6.6.0, 46.6K stars) — referência da indústria, mas **construído na era Claude Code 1.x**: zero uso de prompt cache 1h, zero deferred tools, zero hooks que consomem `$CLAUDE_EFFORT`, zero `Plan`/`Explore` subagents nativos (`bmad-analise.md:240-251` — D2.9). Carrega 297 ocorrências de `CRITICAL:` em `src/` (`bmad-analise.md:178`) e workflows de 485-1.512 linhas que competem com o thinking nativo do Opus 4.7. **Anti-padrão documentado** para 4.x.
 
-2. **AIOX/AIOS** (linhagem que herda o BMAD pré-v6 com namespace renomeado — `aiox-opus47.md:236-242`, D3.1) — congelou a arquitetura BMAD pré-v6 e adicionou camadas próprias (Constitution, IDS, SYNAPSE), mas **sem refatorar a base**. 4 cópias de cada agente (`aiox-opus47.md:165-174`), modelos hardcoded para `claude-3-5-sonnet` (`aiox-opus47.md:88-92`, D1.2), DeepSeek silenciosamente roteado em 3 projetos do usuário (`aiox-impacto-projetos.md:144-156`).
-
-A **terceira via** — `claude-code-bmad-skills` (aj-geddes, 418 stars) — descartou tanto o estilo BMAD pré-v6 quanto BMAD v6, escrevendo skills funcionais sem persona, com hooks usando `$CLAUDE_*` env vars (`bmad-analise.md:418-425`). É a referência mais próxima do que precisamos, mas **para curto** (`bmad-analise.md:450-453`): só 9 skills, sem skill-validator, sem TOML customization, sem módulos externos npm, claim de "70-85% redução de tokens" sem benchmark publicado, e arquivos `resources/*.md` de 1.599 linhas que anulam a economia se carregados.
+A **segunda via** — `claude-code-bmad-skills` (aj-geddes, 418 stars) — descartou tanto o estilo BMAD pré-v6 quanto BMAD v6, escrevendo skills funcionais sem persona, com hooks usando `$CLAUDE_*` env vars (`bmad-analise.md:418-425`). É a referência mais próxima do que precisamos, mas **para curto** (`bmad-analise.md:450-453`): só 9 skills, sem skill-validator, sem TOML customization, sem módulos externos npm, claim de "70-85% redução de tokens" sem benchmark publicado, e arquivos `resources/*.md` de 1.599 linhas que anulam a economia se carregados.
 
 **Por que BMAD não basta:**
 - 297 `CRITICAL:` + 185 `MUST` + workflows de 1.512 linhas + activation ritual idêntico em 8 steps com subprocess Python obrigatório (`bmad-analise.md:195-209`, D2.3-D2.4).
@@ -84,16 +77,9 @@ A **terceira via** — `claude-code-bmad-skills` (aj-geddes, 418 stars) — desc
 - Persona-overhead obrigatório ("Greet by name, lead with icon, do not break character") — tokens caros que o usuário paga sempre (`bmad-analise.md:226-232`, D2.7).
 - Para nosso target (devs técnicos intensivos em Claude Code), persona é fricção.
 
-**Por que AIOX não basta:**
-- Quádrupla cópia dos agentes (`aiox-opus47.md:165-174`, D2.1).
-- Activation prompts gigantes com chain-of-thought hardcoded (`aiox-opus47.md:114-118`, D1.5) — "competem com o thinking nativo do 4.7".
-- DeepSeek redirect ATIVO em 3 projetos (`aiox-impacto-projetos.md:144-156`).
-- Modelo `claude-3-5-sonnet` como default em 12+ projetos (`aiox-impacto-projetos.md:121-134`).
-- Verdict da análise: "MAL CALIBRADO para Opus 4.7" (`aiox-opus47.md:26-28`).
-
 **Por que claude-code-bmad-skills não basta (variante mais próxima):**
 - Sem skill-validator → não escala como framework público.
-- Sem módulos externos npm → tudo em monorepo, segue o pior padrão do AIOX.
+- Sem módulos externos npm → tudo em monorepo.
 - Sem customization TOML → não permite override sem fork.
 - Sem help/router → "qual skill chamar?" continua sem resposta.
 - Resources de 1.599 linhas — anulam a economia.
@@ -109,7 +95,7 @@ A **terceira via** — `claude-code-bmad-skills` (aj-geddes, 418 stars) — desc
 - Dev sênior, técnico, intensivo em Claude Code (>10 sessões/semana).
 - Trabalha em múltiplos projetos paralelos (~5-20 repos ativos).
 - Pragmático: quer ferramenta que acelere, não metodologia que obrigue rituais.
-- Já testou BMAD/AIOS/AIOX e percebeu que algo está errado mas não sabe o quê.
+- Já testou outros frameworks e percebeu que algo está errado mas não sabe o quê.
 - Prefere docs em PT-BR, código/prompts em EN.
 - **Exemplo canônico:** Vinicius Caetano (autor).
 
@@ -133,34 +119,34 @@ A **terceira via** — `claude-code-bmad-skills` (aj-geddes, 418 stars) — desc
 **Elevator pitch (3 frases):**
 > [FRAMEWORK] é um framework Node-nativo de orquestração de agentes para Claude Code 2.1.x, otimizado para Opus 4.7. Combina a arquitetura modular do BMAD v6 (skills auto-contidas + validator + módulos externos npm) com skills funcionais sem persona-overhead e features 2.1.x ativadas por padrão (prompt cache 1h, deferred tools, hooks effort-aware, Plan/Explore subagents). Não tenta ser seu cérebro — é seu cinto de utilidade.
 
-**Diferenciação vs BMAD vs AIOX vs claude-code-bmad-skills:**
+**Diferenciação vs BMAD vs claude-code-bmad-skills:**
 
-| Dimensão | [FRAMEWORK] (proposta) | BMAD v6.6 | AIOX 5.1 | CC-BMAD-skills |
-|----------|------------------------|-----------|----------|----------------|
-| Modelo hardcoded | **Nunca** (env var) | Nunca | claude-3-5-sonnet | Datado mas não hardcoded |
-| Persona obrigatória | **Não** (opt-in) | Sim | Sim | Não |
-| Activation ritual | **Hook nativo** (Node) | 8 steps + Python | 5 steps embedded YAML | Sem ritual |
-| Subprocess Python | **Nunca** | Toda ativação | Não | Não |
-| Skill-validator | **Sim** (15-20 regras + Opus 4.7 hygiene) | Sim (19 regras) | Não | Não |
-| Customization camadas | **TOML 3 camadas** (shipped/team/user) | TOML 4 camadas | YAML embedded | Sem |
-| Módulos externos npm | **Sim (dia 1)** | Sim | Não (monorepo) | Não |
-| Help router | **Sim** (skill `[framework]-help`) | Sim (`bmad-help`) | Não | Não |
-| Tri-modal step files (C/E/V) | **Sim** (do TEA) | Parcial | Não | Não |
-| Prompt cache 1h | **Default ON** | Não documentado | Não | Não |
-| Deferred tools | **First-class** | Não | "indisponível" (errado) | Não |
-| Hooks usam `$CLAUDE_*` env vars | **Sim** (todos) | Não | Parcial | **Sim (3 hooks)** |
-| `allowed-tools` no frontmatter | **Sim (regra do validator)** | Não | Não | Sim |
-| `effort` no frontmatter | **Sim** (hooks reagem) | Não | Não | Não |
-| `token_budget` no frontmatter | **Sim** (validator quebra se exceder) | Não | Não | Não |
-| Test-first como gate | **Sim** (lição TEA) | Parcial | Parcial | Não |
-| Diataxis docs + style guide | **Sim** | Sim | Não | Parcial |
-| i18n docs | **PT primary, EN secondary** | EN primary, 5 idiomas | Mistura | EN |
-| Marketplace de extensions | **Roadmap dia 30** | "Coming" há 2 anos | Não | Não |
-| License | MIT | MIT | (privado/OSS) | MIT |
+| Dimensão | [FRAMEWORK] (proposta) | BMAD v6.6 | CC-BMAD-skills |
+|----------|------------------------|-----------|----------------|
+| Modelo hardcoded | **Nunca** (env var) | Nunca | Datado mas não hardcoded |
+| Persona obrigatória | **Não** (opt-in) | Sim | Não |
+| Activation ritual | **Hook nativo** (Node) | 8 steps + Python | Sem ritual |
+| Subprocess Python | **Nunca** | Toda ativação | Não |
+| Skill-validator | **Sim** (15-20 regras + Opus 4.7 hygiene) | Sim (19 regras) | Não |
+| Customization camadas | **TOML 3 camadas** (shipped/team/user) | TOML 4 camadas | Sem |
+| Módulos externos npm | **Sim (dia 1)** | Sim | Não |
+| Help router | **Sim** (skill `[framework]-help`) | Sim (`bmad-help`) | Não |
+| Tri-modal step files (C/E/V) | **Sim** (do TEA) | Parcial | Não |
+| Prompt cache 1h | **Default ON** | Não documentado | Não |
+| Deferred tools | **First-class** | Não | Não |
+| Hooks usam `$CLAUDE_*` env vars | **Sim** (todos) | Não | **Sim (3 hooks)** |
+| `allowed-tools` no frontmatter | **Sim (regra do validator)** | Não | Sim |
+| `effort` no frontmatter | **Sim** (hooks reagem) | Não | Não |
+| `token_budget` no frontmatter | **Sim** (validator quebra se exceder) | Não | Não |
+| Test-first como gate | **Sim** (lição TEA) | Parcial | Não |
+| Diataxis docs + style guide | **Sim** | Sim | Parcial |
+| i18n docs | **PT primary, EN secondary** | EN primary, 5 idiomas | EN |
+| Marketplace de extensions | **Roadmap dia 30** | "Coming" há 2 anos | Não |
+| License | MIT | MIT | MIT |
 
 ### 1.4 Princípios fundadores (Constitution v0.1)
 
-> 8 princípios não-negociáveis. Inspirados em D6 do `bmad-analise.md` (l.527-617) e na Constitution AIOX (mas drasticamente mais curta — banimos o estilo "297 CRITICAL"). Cada princípio é uma frase + 1 parágrafo de contexto + 1 critério de violação.
+> 8 princípios não-negociáveis. Inspirados em D6 do `bmad-analise.md` (l.527-617), banindo o estilo "297 CRITICAL". Cada princípio é uma frase + 1 parágrafo de contexto + 1 critério de violação.
 
 **P1 — Native-first, custom-only-when-needed.**
 Features do Claude Code (Skill tool, Plan/Explore, deferred tools, prompt cache, hooks env vars) são default. Implementação custom só onde provadamente agrega valor não oferecido pelo harness. *Violação:* recriar Plan via prompt narrativo quando `Task(subagent_type="general-purpose")` resolve.
@@ -186,7 +172,7 @@ Override em camadas TOML — `framework defaults` → `team` → `user` → `loc
 **P8 — Honestidade sobre o que somos.**
 Não somos cérebro, somos cinto de utilidade. Não somos metodologia, somos infraestrutura. Não somos orquestrador externo, somos engenharia de prompt estruturada que roda dentro do LLM. *Violação:* marketing que prometa "AI agents that work autonomously" sem caveats.
 
-> **Constitution v0.1 = essas 8 frases. Cada uma com 1 parágrafo de contexto. Total ~80 linhas. Comparativo: AIOX `constitution.md` tem 6 artigos com ~30 NON-NEGOTIABLE/MUST/SHOULD; BMAD não tem constitution explícita. Nosso ponto: enxuta, executável, testável.**
+> **Constitution v0.1 = essas 8 frases. Cada uma com 1 parágrafo de contexto. Total ~80 linhas. Nosso ponto: enxuta, executável, testável.**
 
 ---
 
@@ -256,7 +242,7 @@ Não somos cérebro, somos cinto de utilidade. Não somos metodologia, somos inf
 
 - **Help/Router skill:** Skill nativa (não CLI command — ADR-007) que lê o registry + detecta artefatos no projeto + recomenda próximo passo. Modelo direto do `bmad-help` (`bmad-analise.md:269-275`).
 
-- **Hooks Layer (Node, sem Python):** SessionStart, PreToolUse, PostToolUse, UserPromptSubmit, PreCompact. Implementados em CJS portáveis (modelo dos hooks bem-feitos do AIOX, `aiox-opus47.md:215-221`, D2.7). PreSkill resolve customize.toml em Node — substitui o subprocess Python do BMAD.
+- **Hooks Layer (Node, sem Python):** SessionStart, PreToolUse, PostToolUse, UserPromptSubmit, PreCompact. Implementados em CJS portáveis. PreSkill resolve customize.toml em Node — substitui o subprocess Python do BMAD.
 
 - **CLI (`nmforge` ou `[framework]`):** Comandos `install`, `validate`, `doctor`, `benchmark`, `module create`, `skill create`. Modelo BMAD (`tools/installer/bmad-cli.js`, 105 linhas, Commander.js + @clack/prompts).
 
@@ -316,7 +302,7 @@ Não somos cérebro, somos cinto de utilidade. Não somos metodologia, somos inf
 #### ADR-003 — Skills via Skill tool nativa, não markdown estático "always loaded"
 
 - **Decisão:** Skills do framework são registradas via Skill tool nativa do Claude Code 2.1.x (frontmatter `name`/`description`/`allowed-tools` + ToolSearch deferred loading). Markdown estático em `.claude/skills/` apenas para skills core que precisam estar sempre disponíveis (`nmforge-help`, `nmforge-doctor`).
-- **Contexto:** AIOX trata skills como markdown estático sempre carregado (`aiox-opus47.md:128-134`, D1.7) — pesa contexto. CC 2.1.x oferece deferred loading via Skill tool.
+- **Contexto:** Tratar skills como markdown estático sempre carregado pesa contexto. CC 2.1.x oferece deferred loading via Skill tool.
 - **Consequências:** Skills "raras" (1-2 invocações por mês) não pesam quando não usadas. Cache hit ratio em sessões longas melhora. Skills "always" precisam justificar via PR.
 
 #### ADR-004 — Persona opt-in, default minimal
@@ -334,7 +320,7 @@ Não somos cérebro, somos cinto de utilidade. Não somos metodologia, somos inf
 #### ADR-006 — Módulos como npm packages externos (dia 1)
 
 - **Decisão:** Core (`@nmforge/core`) + módulos (`@nmforge/analysis`, `@nmforge/test`, `@nmforge/wds-equivalent`, etc.) cada um em seu próprio npm package, instalável via `npx nmforge install --modules core,analysis,test`. Monorepo NO REPO de desenvolvimento (Turborepo/Nx ou pnpm workspaces) mas distribuição como packages independentes.
-- **Contexto:** BMAD acerta nisso (BMM/BMB/TEA/CIS/BMGD/WDS são npm packages — `bmad-analise.md:36`, D2.3). AIOX erra (tudo em `squads/` no monorepo — `bmad-analise.md:36`).
+- **Contexto:** BMAD acerta nisso (BMM/BMB/TEA/CIS/BMGD/WDS são npm packages — `bmad-analise.md:36`, D2.3).
 - **Consequências:** Core fica enxuto (sem inflação). Extension authors ganham primeiros-cidadãos status. Custo de manutenção: precisa CI cross-package (mitigado por monorepo de dev).
 
 #### ADR-007 — Tri-modal step files (C/E/V) — adotar do TEA
@@ -352,25 +338,25 @@ Não somos cérebro, somos cinto de utilidade. Não somos metodologia, somos inf
 #### ADR-009 — Token budget como first-class
 
 - **Decisão:** Frontmatter de cada SKILL declara `token_budget: <int>` (estimado, em tokens de input). Validator quebra build se SKILL.md exceder esse budget × 1.2 (margem de 20%). `nmforge benchmark` mede uso real e atualiza budgets sugeridos.
-- **Contexto:** Hoje, ninguém mede. BMAD tem skills de 1.512 linhas sem orçamento. AIOX idem. Para um framework "Opus 4.7-aware", orçamento é doutrina.
+- **Contexto:** Hoje, ninguém mede. BMAD tem skills de 1.512 linhas sem orçamento. Para um framework "Opus 4.7-aware", orçamento é doutrina.
 - **Consequências:** Disciplina forçada. Pode irritar contributors no início (até pegarem o jeito). ROI: previne inflação de skills com o tempo.
 
 #### ADR-010 — Cobertura de testes como gate de release
 
 - **Decisão:** PR não merge se cobertura unit < 85%, integration < 70%, e2e cobrindo top-5 fluxos críticos. Validator e CLI: 90%+. Skills: cada skill com `checklist.md` cobrindo 100% dos cases declarados em `description.Use when:`.
-- **Contexto:** Pilar 1 do projeto. AIOX tem testes mas com gaps em features novas (`aiox-opus47.md:223-229`, D2.8). BMAD tem CI maduro mas testa instalação, não comportamento das skills.
+- **Contexto:** Pilar 1 do projeto. BMAD tem CI maduro mas testa instalação, não comportamento das skills.
 - **Consequências:** Esforço inicial alto. Mitigação: começar MVP com poucas skills mas todas testadas; expandir devagar. Ver Seção 7.
 
 #### ADR-011 — Changelog vivo, semantic-release manual nos primeiros 6 meses
 
 - **Decisão:** CHANGELOG.md atualizado a cada PR (não automático). Releases são manuais (npm publish + git tag) nos primeiros 6 meses. Após v1.0, considerar semantic-release.
-- **Contexto:** AIOX tem 2 changelogs inconsistentes (`aiox-opus47.md:184-189`, D2.3) — sintoma de semantic-release mal configurado. BMAD tem changelog vivo bem mantido. No MVP, simplicidade > automação.
+- **Contexto:** semantic-release mal configurado gera changelogs inconsistentes. BMAD tem changelog vivo bem mantido. No MVP, simplicidade > automação.
 - **Consequências:** Manutenção manual é trabalho. Compensa por evitar bugs de semver automation no início.
 
 #### ADR-012 — `allowed-tools` no frontmatter (princípio do menor privilégio)
 
 - **Decisão:** Toda SKILL.md declara `allowed-tools` no frontmatter (lista explícita). Validator falha se ausente. Hook PreSkill aplica essa policy via `permissions.allow` dinâmico.
-- **Contexto:** claude-code-bmad-skills usa isso (`bmad-analise.md:413-414`, D4 lesson 4). BMAD/AIOX não. Princípio de segurança básico — skill de "draft PR" não precisa de Bash; skill de "doctor" não precisa de Write.
+- **Contexto:** claude-code-bmad-skills usa isso (`bmad-analise.md:413-414`, D4 lesson 4). BMAD não. Princípio de segurança básico — skill de "draft PR" não precisa de Bash; skill de "doctor" não precisa de Write.
 - **Consequências:** Mais um campo obrigatório. Mitigado por `[framework] skill create` que sugere lista mínima baseada em template.
 
 #### ADR-013 — Documentação i18n PT primary, EN secondary
@@ -513,7 +499,7 @@ nmforge-create-prd/
 | `R-OP47-02` | SKILL.md ≤ 200 linhas | warn | 485 linhas (estilo `bmad-dev-story.md`) |
 | `R-OP47-03` | Lista numerada de Read calls > 3 sem instrução de paralelismo | warn | "1. Read X 2. Read Y 3. Read Z 4. Read W" |
 | `R-OP47-04` | Frontmatter sem `allowed-tools` | fail | (já em R-DET-03, mantido aqui por ênfase) |
-| `R-OP47-05` | Strings proibidas no body: `STAY IN CHARACTER`, `NO LYING`, `NO CHEATING`, `DO NOT skip steps` | fail | qualquer ocorrência (ver bmad-analise D2.7 e aiox-opus47 D1.5) |
+| `R-OP47-05` | Strings proibidas no body: `STAY IN CHARACTER`, `NO LYING`, `NO CHEATING`, `DO NOT skip steps` | fail | qualquer ocorrência (ver bmad-analise D2.7) |
 | `R-OP47-06` | Body excede `token_budget × 1.2` | fail | budget 1500, body 2000 tokens |
 | `R-OP47-07` | `MUST` aparece > 5 vezes no body | warn | estilo BMAD (185 ocorrências em `src/`) |
 | `R-OP47-08` | Activation ritual > 30 linhas no início do SKILL.md | warn | estilo BMAD (~57 linhas) |
@@ -1119,7 +1105,7 @@ try {
 | Skill tool nativa | **Mecanismo primário** de invocação. Todas as skills declaradas em `.claude/skills/` com frontmatter padrão. |
 | Plan/Explore subagents | Skills que precisam planejar usam `Task(subagent_type="general-purpose")` com modo Plan. Não recriamos via prompt. ADR-001. |
 | Deferred tools (ToolSearch) | Skills "raras" (1-2 invoke/mês) usam padrão deferred — só carregam schema quando invocadas. Reduz overhead em sessões longas. |
-| `worktree.baseRef` | Documentado em how-to: "use o worktree nativo, não recriem". Opcional para usuário. AIOX errou em criar `worktree-manager.js` custom (`aiox-opus47.md:303-308`, D4.4). |
+| `worktree.baseRef` | Documentado em how-to: "use o worktree nativo, não recriem". Opcional para usuário. |
 | `effort.level` | Frontmatter `effort` no SKILL casa com `$CLAUDE_EFFORT`. Hook PostToolUse loga distribution. |
 | `skillOverrides` | Documentado em how-to "como sobrescrever uma skill em projeto específico". |
 | `parentSettingsBehavior` | Documentado em how-to "settings em monorepo". |
@@ -1207,7 +1193,7 @@ nmforge upgrade [--module <name>] [--channel stable|next]
 
 **Decisão (ADR-011):** semantic-release **manual nos primeiros 6 meses**. Após v1.0, considerar adoção do tool `semantic-release` se o overhead de release manual virar gargalo.
 
-**Razão:** AIOX tem 2 changelogs inconsistentes provavelmente por semantic-release mal-configurado (`aiox-opus47.md:184-189`, D2.3). Simplicidade > automação no início.
+**Razão:** semantic-release mal configurado gera changelogs inconsistentes. Simplicidade > automação no início.
 
 ### 12.4 Backward compatibility (semver real)
 
@@ -1321,7 +1307,7 @@ nmforge upgrade --check            # só lista o que mudaria, sem aplicar
 | R4 | **Claude Code 2.2.x quebra hooks API** | Baixa | Alto | Hook layer abstraído em `@nmforge/hooks` package — mudança em 1 ponto. Tests de integração contra mock detectam early. Subscription a release notes da Anthropic. |
 | R5 | **Skill validator engessa demais** (contributors abandonam por estrita) | Média | Médio | Regras `R-INF-*` são warns por padrão; `--strict` é opt-in (CI). Documentação clara de "como justificar exceção". Issue template para pedir relaxamento. |
 | R6 | **Adoção zero pós-launch** (50 stars, sem comunidade) | Média | Alto | PT-BR primary alavanca BR community (alvo: 50+ membros canal Discord/Telegram em 6 meses); post estratégico em Reddit/Hacker News no release; alinhamento com influencers BR de IA. |
-| R7 | **Confusão de naming** (NMforge colide com outro projeto) | Baixa | Médio | Verificação npm + GitHub antes do commit final; alternativas Synkra/Forja/Conduit/Skein no banco. Domain disponível obrigatório. |
+| R7 | **Confusão de naming** (NMforge colide com outro projeto) | Baixa | Médio | Verificação npm + GitHub antes do commit final; alternativas Forja/Conduit/Skein no banco. Domain disponível obrigatório. |
 | R8 | **Performance dos hooks Node degrada UX** (latency > 100ms) | Baixa | Médio | Benchmark em CI; budget de 100ms por hook; fallback noop se exceder timeout. |
 | R9 | **Subprocess Python como dependência transitiva** (dev terceiro adiciona) | Baixa | Baixo | Validator detecta uso de `python3` em hooks/scripts core e warn. Documentação proíbe explicitamente em CONSTITUTION (P1). |
 | R10 | **Modelo Opus 4.7 fica desatualizado em 6 meses** (Opus 5.0 lança) | Alta | Baixo (na verdade) | Princípio P2: framework é Opus 4.7-aware mas model-agnostic. Frontmatter `effort` e regras de hygiene servem para 4.x e 5.x. Update doc, não código. |
@@ -1391,43 +1377,43 @@ nmforge upgrade --check            # só lista o que mudaria, sem aplicar
 
 ### A. Tabela comparativa rápida (Diferenciação)
 
-> 22 dimensões × 4 frameworks. Linhas críticas marcadas.
+> 22 dimensões × 3 frameworks. Linhas críticas marcadas.
 
-| Dimensão | NMforge (proposta) | BMAD v6.6 | AIOX 5.1 | CC-BMAD-skills |
-|----------|---------------------|-----------|----------|----------------|
-| **Modelo hardcoded** | **Nunca** (env var) | Nunca | claude-3-5-sonnet | "Sonnet 4.6 / Opus 4.6" comentário |
-| **Stack runtime** | Node 20+ | Node 20+ + Python 3.10+ + uv | Node 18+ | Bash ou PowerShell |
-| **Distribuição** | npm + npx | npm + npx | npm | install.sh / install.ps1 |
-| **License** | MIT | MIT | (privado/OSS pequeno) | MIT |
-| **Stars (snapshot)** | 0 | 46.6K | privado | 418 |
-| **Persona obrigatória** | **Não** (opt-in) | Sim | Sim | Não (removida) |
-| **Activation ritual** | **Hook nativo** | 8 steps + Python subprocess | 5 steps embedded YAML | Não tem |
-| **Skill-validator** | **Sim** (15-20 regras + Opus 4.7 hygiene) | Sim (19 regras) | Não | Não |
-| **Customization layers** | TOML 3 camadas | TOML 4 camadas | YAML embedded | Sem |
-| **Subprocess Python** | **Nunca** | Toda ativação | Não | Não |
-| **Módulos npm externos** | **Sim** (dia 1) | Sim | Não (monorepo) | Não |
-| **Module manifest** | YAML declarativo (lição WDS) | YAML | (não tem) | (não tem) |
-| **Help/router skill** | **Sim** (`nmforge-help`) | Sim (`bmad-help`) | Não | Não |
-| **Tri-modal step files (C/E/V)** | **Sim** (lição TEA) | Parcial | Não | Não |
-| **Knowledge fragments tier-loaded** | Sim (v0.2+) | Não | Não (mas SYNAPSE tenta) | Não |
-| **Helper pattern referenciado** | **Sim** | Sim | Não | Sim |
-| **Subagent patterns documentados** | **Sim** | Parcial (`bmad-party-mode`) | Parcial | **Sim** (`SUBAGENT-PATTERNS.md`) |
-| **`allowed-tools` no frontmatter** | **Obrigatório** (validator) | Não | Não | Sim |
-| **`effort` no frontmatter** | **Sim** (hooks reagem) | Não | Não | Não |
-| **`token_budget` no frontmatter** | **Sim** (validator quebra) | Não | Não | Não |
-| **Prompt cache 1h documentado** | **Default ON** | Não | Não | Não |
-| **Deferred tools / ToolSearch** | **First-class** | Não | "indisponível" (errado) | Não |
-| **Hooks `$CLAUDE_*` env vars** | **Todos** | Não | Parcial (1 ref) | **Sim** (3 hooks) |
-| **`Plan`/`Explore` subagents** | **First-class** | Não | Não | Não |
-| **`worktree.baseRef` usado** | Documentado | Não | Não (custom worktree-manager) | Não |
-| **Test-first como gate** | **Sim** (lição TEA) | Parcial (CI maduro mas não comportamento) | Parcial | Não |
-| **Diataxis docs + style guide** | **Sim** | Sim | Não | Parcial |
-| **i18n docs** | **PT primary, EN secondary** | EN primary (5 idiomas) | Mistura | EN |
-| **Channels release** | stable/next/pinned | stable/next | (não tem) | (não tem) |
-| **Marketplace de extensions** | Roadmap dia 30 (v1.0) | "Coming" há 2 anos | Não | Não |
-| **`<critical>` count em src/** | **≤ 5 / skill** (regra) | 297 | 150 | 0 |
-| **`STAY IN CHARACTER` count** | **0 (banido)** | 0 | 25+ | 0 |
-| **Maior SKILL/agent file** | **≤ 200 linhas** (regra) | 1.512 (`bmad-retrospective`) | 1.575 (`squad-chief`) | < 250 |
+| Dimensão | NMforge (proposta) | BMAD v6.6 | CC-BMAD-skills |
+|----------|---------------------|-----------|----------------|
+| **Modelo hardcoded** | **Nunca** (env var) | Nunca | "Sonnet 4.6 / Opus 4.6" comentário |
+| **Stack runtime** | Node 20+ | Node 20+ + Python 3.10+ + uv | Bash ou PowerShell |
+| **Distribuição** | npm + npx | npm + npx | install.sh / install.ps1 |
+| **License** | MIT | MIT | MIT |
+| **Stars (snapshot)** | 0 | 46.6K | 418 |
+| **Persona obrigatória** | **Não** (opt-in) | Sim | Não (removida) |
+| **Activation ritual** | **Hook nativo** | 8 steps + Python subprocess | Não tem |
+| **Skill-validator** | **Sim** (15-20 regras + Opus 4.7 hygiene) | Sim (19 regras) | Não |
+| **Customization layers** | TOML 3 camadas | TOML 4 camadas | Sem |
+| **Subprocess Python** | **Nunca** | Toda ativação | Não |
+| **Módulos npm externos** | **Sim** (dia 1) | Sim | Não |
+| **Module manifest** | YAML declarativo (lição WDS) | YAML | (não tem) |
+| **Help/router skill** | **Sim** (`nmforge-help`) | Sim (`bmad-help`) | Não |
+| **Tri-modal step files (C/E/V)** | **Sim** (lição TEA) | Parcial | Não |
+| **Knowledge fragments tier-loaded** | Sim (v0.2+) | Não | Não |
+| **Helper pattern referenciado** | **Sim** | Sim | Sim |
+| **Subagent patterns documentados** | **Sim** | Parcial (`bmad-party-mode`) | **Sim** (`SUBAGENT-PATTERNS.md`) |
+| **`allowed-tools` no frontmatter** | **Obrigatório** (validator) | Não | Sim |
+| **`effort` no frontmatter** | **Sim** (hooks reagem) | Não | Não |
+| **`token_budget` no frontmatter** | **Sim** (validator quebra) | Não | Não |
+| **Prompt cache 1h documentado** | **Default ON** | Não | Não |
+| **Deferred tools / ToolSearch** | **First-class** | Não | Não |
+| **Hooks `$CLAUDE_*` env vars** | **Todos** | Não | **Sim** (3 hooks) |
+| **`Plan`/`Explore` subagents** | **First-class** | Não | Não |
+| **`worktree.baseRef` usado** | Documentado | Não | Não |
+| **Test-first como gate** | **Sim** (lição TEA) | Parcial (CI maduro mas não comportamento) | Não |
+| **Diataxis docs + style guide** | **Sim** | Sim | Parcial |
+| **i18n docs** | **PT primary, EN secondary** | EN primary (5 idiomas) | EN |
+| **Channels release** | stable/next/pinned | stable/next | (não tem) |
+| **Marketplace de extensions** | Roadmap dia 30 (v1.0) | "Coming" há 2 anos | Não |
+| **`<critical>` count em src/** | **≤ 5 / skill** (regra) | 297 | 0 |
+| **`STAY IN CHARACTER` count** | **0 (banido)** | 0 | 0 |
+| **Maior SKILL/agent file** | **≤ 200 linhas** (regra) | 1.512 (`bmad-retrospective`) | < 250 |
 
 ### B. Glossário
 
@@ -1454,16 +1440,13 @@ nmforge upgrade --check            # só lista o que mudaria, sem aplicar
 ### C. Referências
 
 **Insumos de discovery (relatórios próprios):**
-- `/Users/viniciuscaetano/research/analises/aiox-opus47.md` — Análise AIOX v5.1.15 (491 linhas, 27 findings).
-- `/Users/viniciuscaetano/research/analises/aiox-impacto-projetos.md` — Mapeamento projetos do usuário (471 linhas).
-- `/Users/viniciuscaetano/research/analises/bmad-analise.md` — Análise BMAD v6.6.0 + variantes (734 linhas).
+- `bmad-analise.md` — Análise BMAD v6.6.0 + variantes (734 linhas).
 
 **Repos analisados:**
-- `BMAD-METHOD` v6.6.0 (`/Users/viniciuscaetano/research/repos/BMAD-METHOD/`) — referência principal de arquitetura modular.
-- `claude-code-bmad-skills` (aj-geddes, `/Users/viniciuscaetano/research/repos/claude-code-bmad-skills/`) — referência de skills funcionais sem persona + hooks env vars.
-- `bmad-method-test-architecture-enterprise` (TEA, `/Users/viniciuscaetano/research/repos/bmad-method-test-architecture-enterprise/`) — referência de tri-modal step files + knowledge tier-loading + test-first.
-- `bmad-method-wds-expansion` (WDS v0.3.1, `/Users/viniciuscaetano/research/repos/bmad-method-wds-expansion/`) — referência de `module.yaml` declarativo.
-- `aiox-core` v5.1.15 (`/Users/viniciuscaetano/research/repos/aiox-core/`) — anti-referência (o que não fazer).
+- `BMAD-METHOD` v6.6.0 — referência principal de arquitetura modular.
+- `claude-code-bmad-skills` (aj-geddes) — referência de skills funcionais sem persona + hooks env vars.
+- `bmad-method-test-architecture-enterprise` (TEA) — referência de tri-modal step files + knowledge tier-loading + test-first.
+- `bmad-method-wds-expansion` (WDS v0.3.1) — referência de `module.yaml` declarativo.
 
 **Docs Claude Code 2.1.x:**
 - Anthropic Claude Code official docs (https://docs.claude.com/en/docs/claude-code/) — Skill tool, Hooks, Plan/Explore, deferred tools, prompt caching.

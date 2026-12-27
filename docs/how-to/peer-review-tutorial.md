@@ -80,7 +80,7 @@ Se você não achou em ≤ 30s cada, é sinal de que a navegação precisa melho
 
 Leia [`docs/explanation/manifesto.md`](../explanation/manifesto.md) e [`opus-47-aware.md`](../explanation/opus-47-aware.md).
 
-- [ ] Você entendeu **por que** existe NMforge em vez de usar BMAD ou AIOX?
+- [ ] Você entendeu **por que** existe NMforge em vez de usar outro framework?
 - [ ] Algum princípio da Constitution te pareceu arbitrário ou desnecessário?
 - [ ] O que você diria a um colega para descrever NMforge em 1 frase?
 

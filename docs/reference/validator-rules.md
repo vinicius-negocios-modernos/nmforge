@@ -214,7 +214,7 @@ Idêntico a R-DET-03 — mantido para reforço. Princípio do menor privilégio 
 - `NO CHEATING`
 - `DO NOT skip steps`
 
-**Por quê:** padrões BMAD/AIOX que assumem persona obrigatória ou desconfiança do modelo. Contraria P4 (persona opt-in) e P8 (honestidade).
+**Por quê:** padrões de outros frameworks que assumem persona obrigatória ou desconfiança do modelo. Contraria P4 (persona opt-in) e P8 (honestidade).
 
 **Fix:** reescreva sem coerção. Opus 4.7 segue instruções claras sem precisar de retórica defensiva.
 
