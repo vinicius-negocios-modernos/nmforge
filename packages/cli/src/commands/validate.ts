@@ -3,7 +3,7 @@
  */
 
 import chalk from 'chalk';
-import { discoverSkills, loadSkill, runValidation } from '@nmforge/validator';
+import { discoverSkills, findRule, loadSkill, runValidation } from '@nmforge/validator';
 import { PROFILES } from '@nmforge/validator';
 import type { Profile, ValidationResult } from '@nmforge/validator';
 
@@ -23,19 +23,26 @@ export async function runValidateCommand(options: ValidateOptions = {}): Promise
     console.error(chalk.red(`Unknown profile "${options.profile}". Use: ${PROFILES.join(', ')}.`));
     return 2;
   }
+  if (options.rule !== undefined && !findRule(options.rule)) {
+    console.error(chalk.red(`Unknown rule "${options.rule}".`));
+    return 2;
+  }
   const skillRoots = await discoverSkills(cwd);
 
   const filtered = options.skill
     ? skillRoots.filter((p) => p.endsWith(`/${options.skill}`) || p.endsWith(`\\${options.skill}`))
     : skillRoots;
 
+  // Nada conferido não é aprovação: um caminho errado no CI precisa reprovar.
   if (filtered.length === 0) {
+    const target = options.skill ? `No skill named "${options.skill}"` : 'No skills found';
+    const error = `${target} under ${cwd}`;
     if (!options.json) {
-      console.error(chalk.yellow(`No skills found under ${cwd}`));
+      console.error(chalk.red(error));
     } else {
-      console.log(JSON.stringify({ skills: [], passed: true }));
+      console.log(JSON.stringify({ skills: [], passed: false, error }));
     }
-    return 0;
+    return 1;
   }
 
   const validatorOptions: { strict?: boolean; ruleIds?: string[]; profile?: Profile } = {};

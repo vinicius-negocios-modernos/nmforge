@@ -163,20 +163,39 @@ Body curto para validacao.
     }
   }
 
-  it('reporta zero skills em projeto vazio (humano)', async () => {
+  it('reprova projeto sem nenhuma skill (humano)', async () => {
     const code = await runValidateCommand({ cwd: tmpRoot });
-    expect(code).toBe(0);
+    expect(code).toBe(1);
     const errOut = consoleErrorSpy.mock.calls.flat().join('\n');
     expect(errOut).toContain('No skills found');
   });
 
-  it('reporta zero skills em projeto vazio (json)', async () => {
+  it('reprova projeto sem nenhuma skill (json)', async () => {
     const code = await runValidateCommand({ cwd: tmpRoot, json: true });
-    expect(code).toBe(0);
+    expect(code).toBe(1);
     const output = consoleLogSpy.mock.calls.flat().join('\n');
-    const parsed = JSON.parse(output) as { skills: unknown[]; passed: boolean };
+    const parsed = JSON.parse(output) as {
+      skills: unknown[];
+      passed: boolean;
+      error: string;
+    };
     expect(parsed.skills).toEqual([]);
-    expect(parsed.passed).toBe(true);
+    expect(parsed.passed).toBe(false);
+    expect(parsed.error).toContain('No skills found');
+  });
+
+  it('reprova quando --skill não acha a skill pedida', async () => {
+    await scaffoldSkill(tmpRoot, 'skill-a');
+    const code = await runValidateCommand({ cwd: tmpRoot, skill: 'skill-x' });
+    expect(code).toBe(1);
+    const errOut = consoleErrorSpy.mock.calls.flat().join('\n');
+    expect(errOut).toContain('No skill named "skill-x"');
+  });
+
+  it('regra desconhecida em --rule sai com código 2', async () => {
+    await scaffoldSkill(tmpRoot, 'good-skill');
+    const code = await runValidateCommand({ cwd: tmpRoot, rule: 'R-NAO-EXISTE' });
+    expect(code).toBe(2);
   });
 
   it('passa skill valida (humano + JSON)', async () => {
@@ -246,9 +265,9 @@ describe('main() — Commander entry point', () => {
     expect(code).toBe(0);
   });
 
-  it('validate via main() em projeto vazio retorna 0', async () => {
+  it('validate via main() em projeto vazio retorna 1', async () => {
     const code = await main(['node', 'nmforge', 'validate', '--cwd', tmpRoot, '--json']);
-    expect(code).toBe(0);
+    expect(code).toBe(1);
   });
 
   it('skill create via main() cria pasta', async () => {

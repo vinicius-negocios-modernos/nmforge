@@ -10,14 +10,12 @@ Este tutorial te leva do `git clone` ao primeiro `nmforge validate` verde. Não 
 
 ## 1. Clonar o repositório
 
-NMforge ainda não está publicado no npm (alpha local). Use git:
+Para só usar a ferramenta, instale pelo npm (`npm install --save-dev @nmforge/core`). Este tutorial trabalha com o código do repositório:
 
 ```bash
 git clone https://github.com/vinicius-negocios-modernos/nmforge.git ~/dev/nmforge
 cd ~/dev/nmforge
 ```
-
-> **Nota:** push público pendente. Estado atual em [STATUS.md](../../STATUS.md).
 
 ## 2. Instalar dependências
 
@@ -36,7 +34,7 @@ npm install -g pnpm@10
 Rode os 4 checks essenciais em sequência:
 
 ```bash
-pnpm test         # Vitest — esperado: 118/118 passing
+pnpm test         # Vitest — esperado: 147/147 passing
 pnpm lint         # ESLint — esperado: clean
 pnpm typecheck    # TypeScript — esperado: clean
 pnpm build        # tsup — esperado: 4 packages built

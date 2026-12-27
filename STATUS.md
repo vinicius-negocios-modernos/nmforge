@@ -2,6 +2,11 @@
 
 *Atualizado em: 2026-10-13. `~/dev/produtos/nmforge` aponta para o GitHub (origin).*
 
+## Agora (2026-12-27)
+
+- 0.3.0-alpha.0 preparada e não publicada: `validate` reprova quando não acha nada para conferir, apresentação nova, textos revisados. 147 testes.
+- Publicar exige o 2FA do Vinícius. Esta versão sai com a tag `latest`.
+
 ## Agora (2026-10-12)
 
 - Validator aceita o padrão aberto Agent Skills com `--profile agentskills` (R-AS-01..03). As skills de leads-b2b (10), nm-social (14) e coesao-corporativa Lite (1) passam sem warns.
@@ -67,8 +72,6 @@
 - ✅ **Peer-review protocol** em `docs/how-to/peer-review-tutorial.md`
 
 ## Próximas ações (em ordem)
-
-1. **[ ] Recuperar 2FA do app autenticador** — durante o setup, o seed do TOTP não persistiu no app. 4 dos 5 recovery codes foram consumidos no publish; resta 1. Ir em npmjs.com → Account → 2FA, desabilitar (vai pedir o último recovery code), reabilitar TOTP, escanear QR code, **confirmar que código aparece no app antes de fechar**, salvar novos recovery codes.
 
 2. **[ ] Anúncio público (Fase F item 31)** — post em r/ClaudeAI, Discord BR de IA, LinkedIn pessoal. ~3h. Considerar segurar até peer review (item 3) trazer feedback.
 

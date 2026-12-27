@@ -4,7 +4,7 @@
 
 ## O que é
 
-NMforge é um framework Node-nativo de orquestração de skills para Claude Code 2.1.x, otimizado para Opus 4.7. Ainda em construção (v0.1, não publicado).
+NMforge é um framework Node-nativo de orquestração de skills para Claude Code 2.1.x, otimizado para Opus 4.7. Versão alpha, publicada no npm.
 
 ## Como retomar trabalho
 
@@ -39,7 +39,7 @@ NMforge é um framework Node-nativo de orquestração de skills para Claude Code
 - Idioma: docs em PT-BR, código/prompts em EN.
 - Commits: Conventional Commits (`feat(b+):`, `chore:`, `docs:`).
 - Co-author Claude em commits seus: `Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>`
-- Branch único: `main`. Sem GitHub público ainda.
+- Branch principal: `main`. O repositório no GitHub é público.
 
 ## O que NÃO fazer
 

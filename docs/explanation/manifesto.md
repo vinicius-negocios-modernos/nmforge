@@ -49,7 +49,7 @@ Detalhes e critérios de violação por princípio: [`CONSTITUTION.md`](../../CO
 
 ## Honestidade técnica
 
-- v0.1 é alpha local. **Não publicado no npm**, **não tem repo público**.
+- É alpha: publicado no npm e no GitHub, mas os comandos podem mudar antes da 1.0.
 - Coverage threshold 80% configurada, **mas não medida ainda**.
 - 5 R-DET-* implementadas; R-DET-04..09 e R-INF-* são v0.2.
 - Site Astro/Starlight planejado, **não construído**.

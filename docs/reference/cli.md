@@ -1,18 +1,18 @@
 # Reference — CLI `nmforge`
 
-*Comandos disponíveis em v0.1. Binário: `packages/cli/bin/nmforge.js`.*
+*Comandos disponíveis em v0.3. Binário: `packages/cli/bin/nmforge.js`.*
 
 ---
 
 ## Invocação
 
-Pré-publicação no npm, use:
+Com o pacote instalado (`npm install --save-dev @nmforge/core`):
 
 ```bash
-node packages/cli/bin/nmforge.js <comando> [opções]
+npx nmforge <comando> [opções]
 ```
 
-Após publish (Fase F), `npx nmforge <comando>` ou `nmforge <comando>` (instalação global).
+Dentro deste repositório, use `node packages/cli/bin/nmforge.js <comando>`, como nos exemplos abaixo.
 
 ## `nmforge install`
 
@@ -50,8 +50,8 @@ node packages/cli/bin/nmforge.js validate [opções]
 **Exit codes:**
 
 - `0` — todas passam (warns toleradas em modo normal).
-- `1` — pelo menos uma fail OU warn em modo strict.
-- `2` — perfil desconhecido.
+- `1` — pelo menos uma fail, warn em modo strict ou nenhuma skill encontrada (desde a 0.3).
+- `2` — perfil ou regra desconhecida.
 
 **Exemplo de saída humana:**
 

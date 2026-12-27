@@ -1,6 +1,6 @@
 {
   "name": "@nmforge/core",
-  "version": "0.2.0-alpha.0",
+  "version": "0.3.0-alpha.0",
   "description": "NMforge CLI — install, validate, doctor, skill create.",
   "license": "MIT",
   "author": "Vinicius Caetano / Negócios Modernos",

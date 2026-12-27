@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0-alpha.0] — não publicada
+
+### Alterado
+- `nmforge validate` reprova (código 1) quando não encontra nenhuma skill, ou quando `--skill` não acha a skill pedida. Antes saía com código 0, e um caminho errado no CI passava sem conferir nada. No JSON, `passed` vem `false` e há um campo `error`.
+- Regra desconhecida em `--rule` sai com código 2. Antes passava sem conferir nada.
+- Esta versão passa a ser a `latest` do npm.
+
+### Documentação
+- Apresentação nova, centrada no validador, e textos públicos revisados.
+- Tutorial, referência da linha de comando e manifesto atualizados: o pacote já está publicado.
+
 ## [0.2.0-alpha.0] — 2026-10-12
 
 ### Adicionado

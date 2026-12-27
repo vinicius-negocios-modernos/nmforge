@@ -1,101 +1,106 @@
-# NMforge
+# nmforge
 
-> Framework Node-nativo de orquestração de agentes para Claude Code 2.1.x, otimizado para Opus 4.7.
+Validador de skills de código aberto. Lê cada `SKILL.md` do projeto, aplica 16 regras de formato e de higiene do texto e devolve o resultado no terminal ou em JSON. Roda local e no CI, sem rede e sem chamar modelo.
 
-**Status:** v0.1 (draft pré-release). MVP em construção.
+**Estado:** alpha (`0.3.0-alpha.0`). Os comandos podem mudar antes da 1.0. Licença MIT.
 
-**Tagline (PT):** *Forge para Negócios Modernos.*
-**Tagline (EN):** *Forge for modern business AI.*
+```
+$ npx nmforge validate --profile agentskills
 
----
+[✓] buscar-leads                   OK
+[✓] qualificar-lead                OK
+[!] minha-skill                    1 warn
+    R-OP47-02  warn: SKILL.md is 234 lines (limit: 200).
 
-## O que é
+Summary: 2 OK, 1 warns, 0 fails.
+Build: PASS.
+```
 
-NMforge é um framework opinativo para construir, validar e distribuir **skills** (capacidades reutilizáveis para agentes de IA) específicas para Claude Code 2.1.x. Combina:
+## Instalar
 
-- **Skills auto-contidas** (frontmatter padronizado + validator determinístico).
-- **Customização sem fork** (overrides TOML em 3 camadas, resolução em Node).
-- **Módulos externos via npm** (extension pack como `@nmforge/analysis`, `@nmforge/test`, etc.).
-- **Hooks nativos** que consomem env vars do Claude Code (`$CLAUDE_EFFORT`, `$CLAUDE_TOOL_NAME`, etc.).
-- **Features 2.1.x ativadas por default**: prompt cache 1h, deferred tools, Plan/Explore subagents, `worktree.baseRef`.
+Requisito: Node 20 ou mais novo.
 
-**Não somos cérebro, somos cinto de utilidade.** Engenharia de prompt estruturada que roda dentro do LLM, não orquestrador externo.
+```bash
+npm install --save-dev @nmforge/core
+npx nmforge validate --profile agentskills
+```
 
----
+Passo a passo a partir do código: [`docs/tutorials/01-getting-started.md`](docs/tutorials/01-getting-started.md).
 
-## Por que existe
+## Usar
 
-Os frameworks dominantes (como o BMAD-METHOD) foram construídos antes do Claude Code 2.1.x e do Opus 4.7. Carregam dívida arquitetural mensurável: prompts inflados (BMAD: 297 ocorrências de `CRITICAL:` em `src/`), workflows de 1.500+ linhas que competem com o thinking nativo, persona-overhead obrigatório, zero uso de prompt cache 1h ou deferred tools.
+```bash
+nmforge validate                          # perfil nmforge (padrão)
+nmforge validate --profile agentskills    # padrão aberto Agent Skills
+nmforge validate --strict                 # avisos viram falha (para o CI)
+nmforge validate --skill minha-skill      # só uma skill
+nmforge validate --rule R-AS-02           # só uma regra
+nmforge validate --json                   # saída para outra ferramenta ler
+nmforge validate --cwd caminho/das/skills # outra pasta
+```
 
-NMforge nasce **Claude Code 2.1.x-native** desde o primeiro commit, com:
+Código de saída: `0` passou, `1` reprovou, há aviso com `--strict` ou nenhuma skill foi encontrada, `2` perfil ou regra desconhecida.
 
-- Validator que rejeita anti-patterns de Opus 4.7 hygiene automaticamente.
-- `token_budget` declarado por skill.
-- `effort` no frontmatter (low/medium/high) reagindo a `$CLAUDE_EFFORT`.
-- PT-BR primary, EN secondary.
-- Persona opt-in (default minimal).
+### Perfis
 
-Para o racional completo, ver [DESIGN.md](DESIGN.md) e [CONSTITUTION.md](CONSTITUTION.md).
-
----
-
-## Status atual (v0.1 pré-release)
-
-⚠️ **Em construção.** Ainda não publicado no npm. Acompanhe o progresso pelos commits.
-
-**Roadmap MVP (v0.1):**
-
-| Fase | Conteúdo | Status |
+| Perfil | Para quê | O que exige |
 |---|---|---|
-| A — Setup | Repo + DESIGN + CONSTITUTION + LICENSE | ✅ feito |
-| B — Spikes | Validator + hook PreSkill + customize-resolver + CLI | ✅ feito |
-| B+ — Hygiene | 8 regras Opus 4.7 no validator | ✅ feito |
-| C — Skills core | nmforge-help, nmforge-doctor, nmforge-customize, nmforge-skill-create, nmforge-validate | ✅ feito |
-| D — Docs | Tutorial PT + reference + how-tos | ⏳ em curso |
-| E — Validation | CI verde + cobertura ≥85% + dev externo testa | ⏳ |
-| F — Release | Publicar `@nmforge/core@0.1.0` no npm | ⏳ |
+| `agentskills` | Qualquer skill no padrão aberto [Agent Skills](https://agentskills.io): Claude Code, claude.ai, Agent SDK | `name` e `description` |
+| `nmforge` (padrão) | Skills no formato próprio do nmforge | também `Use when:` na descrição, `allowed-tools` e `checklist.md` |
 
-**Saúde atual:** 118/118 testes verdes, validator strict 5/5 OK.
+### Regras
 
----
+| Grupo | Regras | O que conferem |
+|---|---|---|
+| Formato | `R-DET-01`, `R-DET-12` | `name` igual ao nome da pasta; cabeçalho YAML válido |
+| Padrão aberto (perfil `agentskills`) | `R-AS-01` a `R-AS-03` | formato do `name`, sem as palavras reservadas `claude` e `anthropic`; `description` de 10 a 1.024 caracteres, sem tags XML; `allowed-tools` opcional com nomes conhecidos |
+| Formato nmforge (perfil `nmforge`) | `R-DET-02`, `R-DET-03`, `R-DET-10` | `Use when:` na descrição; `allowed-tools` presente e válido; `checklist.md` presente |
+| Higiene do texto | `R-OP47-01` a `R-OP47-08` | até 5 `CRITICAL:`; `SKILL.md` com até 200 linhas; leituras em sequência sem paralelismo; frases proibidas; corpo dentro do `token_budget` declarado; até 5 `MUST`; abertura com até 30 linhas |
 
-## Documentos
+Detalhe de cada regra, com exemplo de violação e de correção: [`docs/reference/validator-rules.md`](docs/reference/validator-rules.md).
 
-**Fundadores** (não-negociáveis):
+O prefixo `R-OP47` vem do modelo em uso quando as regras foram escritas. Elas são checagens fixas de texto e não chamam modelo.
 
-- [`CONSTITUTION.md`](CONSTITUTION.md) — 8 princípios não-negociáveis.
-- [`DESIGN.md`](DESIGN.md) — design doc completo (1.486 linhas).
+## O que não faz
 
-**Para usar** (Diataxis, em PT):
+- Não mede se a skill dá bom resultado: não roda a skill nem compara respostas.
+- Não é auditoria de segurança: não procura injeção de instruções nem código malicioso.
+- Não empacota nem publica skills.
 
-- [Tutoriais](docs/tutorials/) — aprender passo a passo (comece em [`01-getting-started`](docs/tutorials/01-getting-started.md)).
-- [How-tos](docs/how-to/) — resolver tarefas concretas.
-- [Reference](docs/reference/) — consulta autoritativa (frontmatter, regras, CLI, hooks).
-- [Explanation](docs/explanation/) — entender o porquê.
+## O que mais vem no repositório
 
-**Para contribuir:**
+| Pacote | O que é | Estado |
+|---|---|---|
+| `@nmforge/core` | A linha de comando `nmforge`: `validate`, `doctor`, `skill create` e `install` | `validate` é a parte madura; `install` é um esboço que só imprime instruções |
+| `@nmforge/validator` | As regras e o executor, para usar como biblioteca | em uso pelo CLI |
+| `@nmforge/hooks` | Hooks de `SessionStart` e de antes de uma skill, para o Claude Code | experimental |
+| `@nmforge/customize-resolver` | Personalização de skills por arquivos TOML em camadas, sem editar o original | experimental |
 
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — como mandar PR.
-- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — Contributor Covenant 2.1.
-- `CHANGELOG.md` — em breve (a partir de v0.1.0 oficial).
+Há também 5 skills de apoio em `skills/` (`nmforge-help`, `nmforge-validate`, `nmforge-doctor`, `nmforge-customize`, `nmforge-skill-create`).
 
----
+## Documentação
 
-## License
+Em português, na pasta `docs/`:
 
-[MIT](LICENSE) © 2026 Vinicius Caetano
+- [Tutoriais](docs/tutorials/): primeiros passos e a sua primeira skill.
+- [Como fazer](docs/how-to/): personalizar sem copiar o original, entre outros.
+- [Referência](docs/reference/): linha de comando, cabeçalho, regras e hooks.
+- [Explicações](docs/explanation/): os motivos das escolhas.
 
-Distribuído pela [Negócios Modernos](https://negociosmodernos.com.br) *(em breve)*.
+## Desenvolver
 
----
+```bash
+git clone https://github.com/vinicius-negocios-modernos/nmforge.git
+cd nmforge
+pnpm install --frozen-lockfile
+pnpm build && pnpm test
+node packages/cli/bin/nmforge.js validate
+```
 
-## Autor
+Monorepo com pnpm, TypeScript e Vitest. O CI roda em Ubuntu e macOS, com Node 20 e 22. São 147 testes.
 
-**Vinicius Caetano** — Consultor em IA aplicada a negócios.
-- Consultoria: Vinicius Caetano
-- Canal: [Negócios Modernos](https://negociosmodernos.com.br)
-- Loja: XP Vendas
+Contribuições: [`CONTRIBUTING.md`](CONTRIBUTING.md) e [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Histórico: [`CHANGELOG.md`](CHANGELOG.md).
 
----
+## Licença
 
-*Em construção. Star o repo se quer acompanhar o lançamento.*
+[MIT](LICENSE) © 2026 Vinicius Caetano e Negócios Modernos.

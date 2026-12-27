@@ -10,7 +10,7 @@ Obrigado por considerar contribuir. NMforge é alpha local (v0.1, pré-publicaç
 git clone https://github.com/vinicius-negocios-modernos/nmforge.git ~/dev/nmforge
 cd ~/dev/nmforge
 pnpm install --frozen-lockfile
-pnpm test         # esperado: 118/118 passing
+pnpm test         # esperado: 147/147 passing
 pnpm lint
 pnpm typecheck
 ```
