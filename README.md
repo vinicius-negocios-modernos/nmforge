@@ -25,7 +25,7 @@ NMforge é um framework opinativo para construir, validar e distribuir **skills*
 
 ## Por que existe
 
-Os frameworks dominantes (BMAD-METHOD, AIOX) foram construídos antes do Claude Code 2.1.x e do Opus 4.7. Carregam dívida arquitetural mensurável: prompts inflados (BMAD: 297 ocorrências de `CRITICAL:` em `src/`), workflows de 1.500+ linhas que competem com o thinking nativo, persona-overhead obrigatório, zero uso de prompt cache 1h ou deferred tools.
+Os frameworks dominantes (como o BMAD-METHOD) foram construídos antes do Claude Code 2.1.x e do Opus 4.7. Carregam dívida arquitetural mensurável: prompts inflados (BMAD: 297 ocorrências de `CRITICAL:` em `src/`), workflows de 1.500+ linhas que competem com o thinking nativo, persona-overhead obrigatório, zero uso de prompt cache 1h ou deferred tools.
 
 NMforge nasce **Claude Code 2.1.x-native** desde o primeiro commit, com:
 
@@ -78,25 +78,6 @@ Para o racional completo, ver [DESIGN.md](DESIGN.md) e [CONSTITUTION.md](CONSTIT
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — como mandar PR.
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — Contributor Covenant 2.1.
 - `CHANGELOG.md` — em breve (a partir de v0.1.0 oficial).
-
----
-
-## Diferenciação rápida
-
-| | NMforge | BMAD v6.6 | AIOX 5.1 |
-|---|---|---|---|
-| Modelo hardcoded | **nunca** | nunca | claude-3-5-sonnet |
-| Persona obrigatória | **não** (opt-in) | sim | sim |
-| Skill-validator | **sim** + Opus 4.7 hygiene | sim (19 regras) | não |
-| Prompt cache 1h documentado | **default ON** | não | não |
-| Hooks usam `$CLAUDE_*` env vars | **todos** | não | parcial |
-| `effort` no frontmatter | **sim** (hooks reagem) | não | não |
-| `token_budget` no frontmatter | **sim** (validator quebra) | não | não |
-| Subprocess Python obrigatório | **nunca** | sim (toda ativação) | não |
-| Test-first como gate | **sim** | parcial | parcial |
-| i18n docs | **PT primary, EN secondary** | EN primary | mistura |
-
-Tabela completa em DESIGN.md, Apêndice A.
 
 ---
 

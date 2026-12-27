@@ -47,7 +47,6 @@ for (const root of roots) {
 Todas derivam de anti-patterns mensurados em frameworks concorrentes (`bmad-analise.md` D2):
 
 - BMAD-METHOD: 297 `<critical>`, 185 `MUST`, workflows de até 1.512 linhas, activation ritual de 57 linhas idêntico em todos agents.
-- AIOX: 150 `<critical>`, 137 `MUST`, 25+ "STAY IN CHARACTER", 4 cópias de cada agent.
 
 Anti-patterns não são opcionais: degradam Opus 4.7 mensuravelmente.
 

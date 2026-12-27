@@ -1,8 +1,8 @@
 /**
  * R-OP47-01 — Body do SKILL.md tem ≤ 5 ocorrências de `CRITICAL:` ou `<critical>`.
  *
- * Anti-pattern documentado: BMAD-METHOD acumula 297 dessas tags em src/,
- * AIOX 150. Para Opus 4.7, gasta tokens "performando obediência" às críticas
+ * Anti-pattern documentado: BMAD-METHOD acumula 297 dessas tags em src/.
+ * Para Opus 4.7, gasta tokens "performando obediência" às críticas
  * em vez de pensar.
  */
 

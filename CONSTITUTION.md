@@ -87,4 +87,4 @@ Não somos cérebro, somos cinto de utilidade. Não somos metodologia, somos inf
 
 ---
 
-*Esta Constituição é curta de propósito. Comparativo: AIOX tem ~30 NON-NEGOTIABLE/MUST/SHOULD em 6 artigos; BMAD não tem constitution explícita. Nosso ponto: enxuta, executável, testável — cada princípio cabe num grep e num review humano.*
+*Esta Constituição é curta de propósito. Nosso ponto: enxuta, executável, testável — cada princípio cabe num grep e num review humano.*

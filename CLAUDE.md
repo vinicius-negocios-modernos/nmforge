@@ -43,11 +43,11 @@ NMforge é um framework Node-nativo de orquestração de skills para Claude Code
 
 ## O que NÃO fazer
 
-- Não criar `agent-handoff-tmpl.yaml` ou similar (cerimônia AIOX viola P3/P8 — handoff é STATUS.md + git + memory).
+- Não criar `agent-handoff-tmpl.yaml` ou similar (cerimônia extra viola P3/P8 — handoff é STATUS.md + git + memory).
 - Não adicionar dependência Python.
 - Não escrever `STAY IN CHARACTER`, `NO LYING`, `DO NOT skip steps` em SKILL.md (validator falha — R-OP47-05).
 - Não exceder 5 ocorrências de `CRITICAL:` ou `MUST` em um SKILL.md (warns).
 
 ## Memory adicional
 
-`~/.claude/projects/-Users-viniciuscaetano-dev-nmforge/memory/` carrega automaticamente. Para contexto cross-project (migração AIOX pendente, brands do usuário, etc.), consultar memory de `~/`.
+A memória local do projeto carrega automaticamente. Para contexto cross-project (brands do usuário, etc.), consultar memory de `~/`.

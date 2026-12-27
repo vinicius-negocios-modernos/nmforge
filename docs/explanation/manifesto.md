@@ -6,7 +6,7 @@
 
 ## A tese
 
-Frameworks de orquestração de agentes (BMAD-METHOD, AIOX) carregam dívida arquitetural mensurável: prompts inflados, persona obrigatória, customização exige fork, zero uso de features modernas do Claude Code 2.1.x.
+Frameworks de orquestração de agentes (como o BMAD-METHOD) carregam dívida arquitetural mensurável: prompts inflados, persona obrigatória, customização exige fork, zero uso de features modernas do Claude Code 2.1.x.
 
 NMforge é uma **reação informada**: um framework Claude Code 2.1.x-native desde o primeiro commit, com validador automático de Opus 4.7 hygiene.
 
@@ -37,7 +37,7 @@ Detalhes e critérios de violação por princípio: [`CONSTITUTION.md`](../../CO
 
 - **Não é metodologia.** Você decide o processo. O framework dá ferramentas.
 - **Não é orquestrador externo.** Roda dentro do Claude Code, não substitui ele.
-- **Não é replacement de BMAD ou AIOX** para quem está feliz com eles. É alternativa para quem sente o atrito.
+- **Não é replacement do BMAD** para quem está feliz com ele. É alternativa para quem sente o atrito.
 
 ## O que NMforge é
 
